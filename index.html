@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<!--
+  DOCTYPE (la línea de arriba) le dice al navegador que este archivo es HTML5.
+  Siempre va en la PRIMERA línea, antes que cualquier otra cosa (incluso comentarios).
+-->
+
+<!-- <html> envuelve TODA la página. lang="es" indica que el contenido está en español
+     (ayuda a los lectores de pantalla y a Google). -->
+<html lang="es">
+
+<!-- ============================================================
+     <head>: información "invisible" de la página.
+     Acá no va contenido que se vea, sino configuración:
+     título de la pestaña, fuentes, estilos, descripción para Google, etc.
+     ============================================================ -->
+<head>
+  <!-- charset="UTF-8" permite mostrar bien tildes, ñ y símbolos -->
+  <meta charset="UTF-8" />
+
+  <!-- viewport hace que la página se adapte al ancho del celular
+       (sin esto, en el celular se vería como una página de escritorio en miniatura) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Texto que aparece en la pestaña del navegador -->
+  <title>Mariana Fuego — QA Tester & Front End Developer</title>
+
+  <!-- Descripción que muestra Google debajo del título en los resultados de búsqueda -->
+  <meta name="description" content="Portafolio de Mariana Fuego: QA Tester con 3 años de experiencia y desarrolladora Front End (React, Vite, Tailwind)." />
+
+  <!-- Fuentes de Google Fonts:
+       - "preconnect" adelanta la conexión con el servidor de fuentes para que carguen más rápido.
+       - El tercer <link> descarga Inter (texto general) y JetBrains Mono (detalles "de código"). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <!-- Conecta nuestro archivo de estilos (tiene que estar en la misma carpeta) -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<!-- ============================================================
+     <body>: todo lo que SÍ se ve en la página.
+     ============================================================ -->
+<body>
+
+  <!-- ============================================================
+       NAV (barra de navegación superior)
+       <header> es una etiqueta "semántica": le dice al navegador
+       que esto es el encabezado del sitio. Con CSS la dejamos fija arriba.
+       ============================================================ -->
+  <header class="nav">
+    <!-- .container centra el contenido y le pone un ancho máximo.
+         .nav__inner pone el logo a la izquierda y el menú a la derecha (con flexbox). -->
+    <div class="container nav__inner">
+
+      <!-- Logo de texto. href="#inicio" hace que al hacer clic suba al principio
+           (el # busca el elemento que tenga id="inicio"). -->
+      <a href="#inicio" class="logo">Mariana Fuego<span>.QA/FrontEndDev</span></a>
+
+      <!-- Botón hamburguesa (las 3 rayitas). Solo se ve en celular (lo oculta el CSS en escritorio).
+           - id="navToggle": main.js lo busca por este id para escuchar el clic.
+           - aria-label: texto que leen los lectores de pantalla (el botón no tiene texto visible).
+           - aria-expanded: indica si el menú está abierto ("true") o cerrado ("false"); main.js lo cambia.
+           - aria-controls: indica qué elemento abre este botón (el menú con id="navMenu").
+           Los 3 <span> vacíos son las 3 rayitas, dibujadas con CSS. -->
+      <button class="nav__toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <!-- <nav> es la etiqueta semántica para el menú de navegación.
+           Cada href="#algo" salta a la sección que tenga ese id. -->
+      <nav class="nav__menu" id="navMenu">
+        <a href="#sobre-mi" class="nav__link">Sobre mí</a>
+        <a href="#habilidades" class="nav__link">Habilidades</a>
+        <a href="#experiencia" class="nav__link">Experiencia</a>
+        <a href="#proyectos" class="nav__link">Proyectos</a>
+        <!-- Este link tiene clases de botón (btn btn--dark) para destacarse del resto -->
+        <a href="#contacto" class="btn btn--dark btn--sm">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- <main> envuelve el contenido principal de la página (todo menos el header y el footer) -->
+  <main>
+
+    <!-- ============================================================
+         HERO CON PARALLAX
+         Ahora el hero ocupa todo el ancho de la pantalla (ya no lleva la clase
+         "container") para que la imagen de fondo llegue de borde a borde.
+         Adentro tiene 3 capas, una encima de la otra:
+           1) .hero__bg       → la imagen de fondo (se mueve lento = parece lejos)
+           2) .floaters       → las tarjetitas flotantes (se mueven más = parecen cerca)
+           3) .hero__content  → el texto y los botones (quietos, arriba de todo)
+         ============================================================ -->
+    <section class="hero" id="inicio">
+
+      <!-- CAPA 1: imagen de fondo.
+           Es un div vacío: la imagen se la pone el CSS con background-image.
+           aria-hidden="true" porque es decorativa. -->
+      <div class="hero__bg" aria-hidden="true"></div>
+
+      <!-- CAPA 2: elementos flotantes (tarjetitas + terminales).
+           data-speed = cuánto se mueve cada uno (más alto = se mueve más = parece más cerca).
+           f1, f2... y t1, t2 = la posición de cada uno (definida en el CSS). -->
+      <div class="floaters" aria-hidden="true">
+
+        <!-- Tarjetitas chicas -->
+        <span class="floater floater--pass f1" data-speed="0.9">✓ 24 tests passed</span>
+        <span class="floater floater--code f2" data-speed="1.3">&lt;Button /&gt;</span>
+        <span class="floater floater--bug  f3" data-speed="1.1">BUG-142 · cerrado</span>
+
+        <!-- Terminal 1: corre los tests. El texto lo escribe main.js letra por letra.
+             data-script indica qué guion de líneas usar (están definidos en main.js). -->
+        <div class="terminal t1" data-speed="0.5">
+          <!-- Barra superior con los 3 puntitos y el nombre de la ventana -->
+          <div class="terminal__bar">
+            <span class="terminal__dot"></span><span class="terminal__dot"></span><span class="terminal__dot"></span>
+            <span class="terminal__title">qa-suite — zsh</span>
+          </div>
+          <!-- Acá se van agregando las líneas -->
+          <div class="terminal__body" data-script="tests"></div>
+        </div>
+
+        <!-- Terminal 2: pruebas de API. Más chica y con menos velocidad = parece más lejos. -->
+        <div class="terminal terminal--far t2" data-speed="0.25">
+          <div class="terminal__bar">
+            <span class="terminal__dot"></span><span class="terminal__dot"></span><span class="terminal__dot"></span>
+            <span class="terminal__title">api-tests</span>
+          </div>
+          <div class="terminal__body" data-script="api"></div>
+        </div>
+      </div>
+
+      <!-- CAPA 3: contenido. Acá sí va "container" para centrarlo y limitar el ancho. -->
+      <div class="container hero__content">
+
+        <!-- Etiqueta de disponibilidad -->
+        <span class="badge badge--green">● Abierta a nuevas oportunidades</span>
+
+        <!-- Título principal (el único <h1> de la página) -->
+        <h1 class="hero__title">QA Tester &amp;<br />Front End Developer</h1>
+
+        <!-- Presentación.
+             Cada párrafo va en su propio <p>: en HTML los saltos de línea y las líneas
+             en blanco del código NO se ven en la página (se juntan en un solo espacio).
+             .hero__intro agrupa los 3 párrafos con poco espacio entre ellos. -->
+        <div class="hero__intro">
+          <!-- <strong> marca texto importante (se ve en negrita) -->
+          <p class="hero__text">¡Hola! Soy <strong>Mariana Fuego</strong> 👋 Analista en Sistemas QA y Desarrolladora Front End.</p>
+          <p class="hero__text">
+            Tengo más de 3 años de experiencia asegurando la calidad de sitios web y aplicaciones
+            Android e iOS. También desarrollo sitios web con React, ayudando a emprendimientos a
+            llevar sus ideas al mundo digital.
+          </p>
+          <p class="hero__text"><strong>Encuentro errores, mejoro experiencias y transformo problemas en soluciones.</strong></p>
+        </div>
+
+        <!-- Botones: el segundo usa btn--ghost (transparente) porque ahora el fondo es oscuro -->
+        <div class="hero__actions">
+          <a href="#proyectos" class="btn btn--primary">Ver proyectos ↓</a>
+          <a href="CV_Mariana_Fuego.pdf" class="btn btn--ghost" download="CV_Mariana_Fuego.pdf">Descargar CV</a>
+        </div>
+
+        <!-- Números destacados -->
+        <div class="stats">
+          <div class="stat">
+            <span class="stat__num">3 años</span>
+            <span class="stat__label">QA Testing</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num">1 año</span>
+            <span class="stat__label">Front End Dev</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num">3</span>
+            <span class="stat__label">Proyectos propios</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         01 · SOBRE MÍ
+         La clase "reveal" hace que la sección aparezca con una animación
+         suave al scrollear (main.js le agrega la clase "is-visible").
+         ============================================================ -->
+    <section class="section container reveal" id="sobre-mi">
+
+      <!-- Encabezado de la sección: numerito chico (eyebrow) + título <h2> -->
+      <div class="section__head">
+        <span class="eyebrow">01 · SOBRE MÍ</span>
+        <!-- <h2> es un subtítulo: va un nivel debajo del <h1> -->
+        <h2 class="section__title">Dos miradas, un mismo objetivo</h2>
+      </div>
+
+      <!-- .grid-2 arma una grilla de 2 columnas (en celular pasa a 1 columna) -->
+      <div class="grid-2">
+
+        <!-- <article> agrupa un contenido que tiene sentido por sí solo (acá, una tarjeta) -->
+        <article class="card">
+          <!-- Cuadradito con el ícono -->
+          <div class="icon-box icon-box--teal">
+            <!-- Ícono "check" dibujado con SVG (gráfico vectorial escrito en código).
+                 - stroke="currentColor": toma el color del texto del contenedor (lo define el CSS).
+                 - aria-hidden="true": los lectores de pantalla lo ignoran porque es solo decorativo.
+                 - Cada <path> es una línea del dibujo. -->
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <!-- <h3> subtítulo de tercer nivel (dentro de la sección) -->
+          <h3 class="card__title">Como QA</h3>
+          <p class="card__text">
+            Diseño casos de prueba, hago testing manual en sistemas y apps Android e iOS,
+            reporto bugs, analizo requerimientos y criterios de aceptación. También realizo
+            API testing con Postman y Swagger. Actualmente me encuentro aprendiendo automatizacion de pruebas con Selenium y Playwright.
+          </p>
+        </article>
+
+        <!-- Segunda tarjeta: misma estructura, otro ícono y otro color -->
+        <article class="card">
+          <div class="icon-box icon-box--blue">
+            <!-- Ícono "código" ( < > ) -->
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg>
+          </div>
+          <h3 class="card__title">Como Dev</h3>
+          <!-- Dos párrafos separados: cada uno en su propio <p> -->
+          <p class="card__text">
+            Construyo experiencias web modernas y funcionales con React, Vite y Tailwind CSS,
+            conectadas a APIs, backends reales y Firebase.
+          </p>
+          <p class="card__text">
+            Combino el desarrollo Front End con mi experiencia en QA para crear interfaces prolijas,
+            accesibles y robustas, cuidando cada detalle: desde las validaciones y el manejo de
+            errores hasta los estados de carga y contenido vacío.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         02 · HABILIDADES
+         ============================================================ -->
+    <section class="section container reveal" id="habilidades">
+      <div class="section__head">
+        <span class="eyebrow">02 · HABILIDADES</span>
+        <h2 class="section__title">Con qué trabajo</h2>
+      </div>
+
+      <div class="grid-2">
+
+        <!-- Bloque oscuro de QA (la clase skills--dark cambia los colores) -->
+        <div class="skills skills--dark">
+          <span class="skills__label">QA TESTING</span>
+          <!-- <ul> es una lista sin orden; cada <li> es un ítem.
+               Con CSS sacamos los puntitos y los mostramos como "chips" uno al lado del otro. -->
+          <ul class="chips">
+            <li class="chip">Casos de prueba</li>
+            <li class="chip">Testing manual Android / iOS</li>
+            <li class="chip">Reporte de bugs</li>
+            <li class="chip">Criterios de aceptación</li>
+            <li class="chip">API testing · Postman</li>
+            <li class="chip">Swagger</li>
+            <li class="chip">SoapUI</li>
+            <li class="chip">Selenium</li>
+            <li class="chip">JMeter</li>
+            <li class="chip">RPA · UiPath</li>
+            <li class="chip">Azure DevOps Boards</li>
+            <li class="chip">Playwright</li>
+          </ul>
+        </div>
+
+        <!-- Bloque claro de Front End -->
+        <div class="skills">
+          <span class="skills__label">FRONT END</span>
+          <ul class="chips">
+            <li class="chip">HTML / CSS</li>
+            <li class="chip">JavaScript</li>
+            <li class="chip">React</li>
+            <li class="chip">Vite</li>
+            <li class="chip">Tailwind CSS</li>
+            <li class="chip">Firebase</li>
+            <li class="chip">Consumo de APIs REST</li>
+            <li class="chip">Git / GitHub</li>
+          </ul>
+
+          <!-- skills__label--mt agrega margen arriba para separarlo de la lista anterior -->
+          <span class="skills__label skills__label--mt">IDIOMAS</span>
+          <ul class="chips">
+            <li class="chip">Inglés B2 · intermedio laboral</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         03 · EXPERIENCIA Y FORMACIÓN
+         ============================================================ -->
+    <section class="section container reveal" id="experiencia">
+      <div class="section__head">
+        <span class="eyebrow">03 · EXPERIENCIA</span>
+        <h2 class="section__title">Dónde aprendí lo que sé</h2>
+      </div>
+
+      <!-- grid-2--top alinea las dos columnas arriba (porque tienen distinta altura) -->
+      <div class="grid-2 grid-2--top">
+
+        <!-- ----- Columna izquierda: experiencia laboral ----- -->
+        <div>
+          <h3 class="col-title">Experiencia laboral</h3>
+
+          <!-- <ol> es una lista ORDENADA (el orden importa: del trabajo más nuevo al más viejo).
+               Con CSS le dibujamos una línea vertical a la izquierda y un puntito por trabajo. -->
+          <ol class="timeline">
+
+            <!-- Trabajo actual -->
+            <li class="timeline__item">
+              <span class="timeline__date">Nov 2023 — Actualidad</span>
+              <!-- <h4> subtítulo de cuarto nivel: el puesto -->
+              <h4 class="timeline__role">QA Tester</h4>
+              <span class="timeline__place">Micracel / Microtrack</span>
+              <!-- Lista de tareas (el CSS les pone una flechita → adelante) -->
+              <ul class="timeline__list">
+                <li>Diseño y ejecución de casos de prueba.</li>
+                <li>Testing manual de sistemas y apps Android e iOS.</li>
+                <li>Reporte de bugs y seguimiento en Azure DevOps Boards.</li>
+                <li>Análisis de requerimientos y criterios de aceptación.</li>
+                <li>API testing con Swagger; soporte con Zendesk.</li>
+              </ul>
+            </li>
+
+            <!-- Trabajo anterior -->
+            <li class="timeline__item">
+              <span class="timeline__date">Dic 2015 — Sep 2023</span>
+              <h4 class="timeline__role">Administrativa RRHH · QA</h4>
+              <span class="timeline__place">Lidelsu</span>
+              <ul class="timeline__list">
+                <li>Control de calidad del CRM de la empresa: pruebas de carga, estrés y performance con JMeter.</li>
+                <li>Identificación de bugs y propuestas de mejora del sistema.</li>
+                <li>Auditoría de ventas y calidad de llamadas del equipo.</li>
+                <li>Selección de personal, recepción y control de ausentismo.</li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+
+        <!-- ----- Columna derecha: formación y certificaciones ----- -->
+        <div>
+          <h3 class="col-title">Formación</h3>
+
+          <!-- Cada .edu__item es una tarjetita con fecha, título del curso (strong = negrita) e institución -->
+          <ul class="edu">
+            <li class="edu__item">
+              <span class="edu__date">2025 — 2026</span>
+              <strong>Desarrollo Front End</strong>
+              <span>Ada ITW</span>
+            </li>
+            <li class="edu__item">
+              <span class="edu__date">2025</span>
+              <strong>Diplomatura en Testing de Software</strong>
+              <span>Universidad Blas Pascal</span>
+            </li>
+            <li class="edu__item">
+              <span class="edu__date">2024</span>
+              <strong>Testing de Webservices con SoapUI</strong>
+              <span>EducaciónIT</span>
+            </li>
+            <li class="edu__item">
+              <span class="edu__date">2023 — 2024</span>
+              <strong>Testing Automation con Selenium</strong>
+              <span>EducaciónIT</span>
+            </li>
+            <li class="edu__item">
+              <span class="edu__date">2023</span>
+              <strong>Análisis y diseño de casos de prueba</strong>
+              <span>EducaciónIT</span>
+            </li>
+          </ul>
+
+          <!-- CERTIFICACIONES: desactivadas por ahora (después las mejoro).
+               El bloque de abajo está "comentado": el navegador lo ignora.
+               Para volver a mostrarlo, borrá la línea que abre el comentario
+               (justo debajo de esta explicación) y la que lo cierra (al final del bloque). -->
+          <!--
+          <h3 class="col-title col-title--mt">Certificaciones</h3>
+          <ul class="chips">
+            <li class="chip">Testing de aplicaciones de escritorio</li>
+            <li class="chip">QA con RPA · Python · Pytest · OCR</li>
+            <li class="chip">API testing con Postman</li>
+            <li class="chip">RPA con UiPath</li>
+          </ul>
+          -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         04 · PROYECTOS
+         ============================================================ -->
+    <section class="section container reveal" id="proyectos">
+      <div class="section__head">
+        <span class="eyebrow">04 · PROYECTOS</span>
+        <h2 class="section__title">Lo que construí</h2>
+      </div>
+
+      <!-- .projects arma una grilla de 3 columnas (2 en tablet, 1 en celular) -->
+      <div class="projects">
+
+        <!-- ========== Proyecto 1: E-novamarket ========== -->
+        <article class="project">
+
+          <!-- VISTA PREVIA EN VIVO: una mini ventana de navegador con el sitio real adentro.
+               Todo el bloque es un link <a>, así que al hacer clic se abre el sitio.
+               - target="_blank": lo abre en una pestaña nueva.
+               - rel="noopener": medida de seguridad recomendada cuando se usa target="_blank".
+               - aria-label: describe el link para lectores de pantalla. -->
+          <a href="https://e-novamarket-ten.vercel.app/" target="_blank" rel="noopener" class="preview" aria-label="Abrir E-novamarket en una pestaña nueva">
+
+            <!-- Barra superior falsa del navegador: 3 puntitos + la URL. Es solo decorativa. -->
+            <div class="preview__bar" aria-hidden="true">
+              <span class="preview__dot"></span><span class="preview__dot"></span><span class="preview__dot"></span>
+              <span class="preview__url">e-novamarket-ten.vercel.app</span>
+            </div>
+
+            <!-- "Pantalla" donde se ve el sitio.
+                 La clase project__cover--nova pone un degradé de fondo que se ve mientras el sitio carga. -->
+            <div class="preview__screen project__cover--nova">
+              <!-- <iframe> muestra otra página web adentro de la nuestra.
+                   - src: la dirección del sitio que se muestra.
+                   - title: describe el contenido (accesibilidad).
+                   - loading="lazy": no lo carga hasta que la persona scrollea cerca (la página inicial carga más rápido).
+                   - tabindex="-1": al navegar con Tab se lo saltea (el link de afuera ya cumple esa función).
+                   main.js calcula cuánto achicarlo para que entre en la tarjeta. -->
+              <iframe src="https://e-novamarket-ten.vercel.app/" title="Vista previa de E-novamarket" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+            </div>
+
+            <!-- Cartelito de estado en la esquina superior derecha -->
+            <span class="status status--live">● Publicado</span>
+          </a>
+
+          <!-- Cuerpo de la tarjeta: título, descripción, tecnologías y botones -->
+          <div class="project__body">
+            <h3 class="project__title">E-novamarket</h3>
+            <p class="project__text">
+              E-commerce de productos tecnológicos hecho en equipo (yo en el front,
+              un compañero en el back). Catálogo con filtro por categoría, carrito,
+              checkout, login/registro con JWT, panel de admin y órdenes de compra
+              conectadas a una API real.
+            </p>
+            <!-- Etiquetas con las tecnologías usadas -->
+            <ul class="tags">
+              <li>React</li><li>Vite</li><li>Tailwind</li><li>API REST</li>
+            </ul>
+            <!-- Botones: ver el sitio publicado y ver el código en GitHub -->
+            <div class="project__actions">
+              <a href="https://e-novamarket-ten.vercel.app/" target="_blank" rel="noopener" class="btn btn--dark btn--block">Ver sitio ↗</a>
+              <a href="https://github.com/marianafuego96-png/E-novamarket" target="_blank" rel="noopener" class="btn btn--outline btn--block">Código</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ========== Proyecto 2: Turnos Ananda Psicología ========== -->
+        <article class="project">
+
+          <!-- Vista previa en vivo (misma estructura que el proyecto 1) -->
+          <a href="https://anandapsico.web.app/" target="_blank" rel="noopener" class="preview" aria-label="Abrir Ananda Psicología en una pestaña nueva">
+            <div class="preview__bar" aria-hidden="true">
+              <span class="preview__dot"></span><span class="preview__dot"></span><span class="preview__dot"></span>
+              <span class="preview__url">anandapsico.web.app</span>
+            </div>
+            <div class="preview__screen project__cover--ananda">
+              <iframe src="https://anandapsico.web.app/" title="Vista previa de Ananda Psicología" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+            </div>
+            <span class="status status--live">● En uso real</span>
+          </a>
+
+          <div class="project__body">
+            <h3 class="project__title">Turnos — Ananda Psicología</h3>
+            <p class="project__text">
+              Sitio con reserva de turnos online para una psicóloga, usado por pacientes
+              reales. Panel de administración con login, agenda configurable día por día
+              y bloqueo de fechas, todo sobre Firebase.
+            </p>
+            <ul class="tags">
+              <li>React</li><li>Firebase</li><li>Tailwind</li><li>Firestore</li>
+            </ul>
+            <div class="project__actions">
+              <a href="https://anandapsico.web.app/" target="_blank" rel="noopener" class="btn btn--dark btn--block">Ver sitio ↗</a>
+              <!-- El repo es privado: usamos un <span> (no un link) con estilo de botón deshabilitado.
+                   title muestra un cartelito al pasar el mouse. -->
+              <span class="btn btn--disabled btn--block" title="Repositorio privado">Repo privado</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- ========== Proyecto 3: Dragon Ball Z Loadpage ========== -->
+        <article class="project">
+
+          <!-- Vista previa en vivo (misma estructura que los proyectos 1 y 2).
+               La clase project__cover--dbz pone el degradé naranja de fondo mientras carga. -->
+          <a href="https://dragonball-loadpage.vercel.app/" target="_blank" rel="noopener" class="preview" aria-label="Abrir Dragon Ball Z Loadpage en una pestaña nueva">
+            <!-- Barra falsa del navegador con la URL (decorativa) -->
+            <div class="preview__bar" aria-hidden="true">
+              <span class="preview__dot"></span><span class="preview__dot"></span><span class="preview__dot"></span>
+              <span class="preview__url">dragonball-loadpage.vercel.app</span>
+            </div>
+            <!-- Pantalla con el sitio real adentro (main.js lo achica al ancho de la tarjeta) -->
+            <div class="preview__screen project__cover--dbz">
+              <iframe src="https://dragonball-loadpage.vercel.app/" title="Vista previa de Dragon Ball Z Loadpage" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+            </div>
+            <!-- Cartelito de estado -->
+            <span class="status status--live">● Publicado</span>
+          </a>
+
+          <div class="project__body">
+            <h3 class="project__title">Dragon Ball Z — Landingpage</h3>
+            <p class="project__text">
+              Tarjetas de personajes consumiendo una API pública con fetch. Filtros por
+              nombre y raza, orden por ki, nombre y transformaciones, paginación y
+              modal de detalle.
+            </p>
+            <!-- Etiquetas con las tecnologías usadas -->
+            <ul class="tags">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Fetch API</li>
+            </ul>
+            <div class="project__actions">
+              <!-- Botón para abrir el sitio publicado en una pestaña nueva -->
+              <a href="https://dragonball-loadpage.vercel.app/" target="_blank" rel="noopener" class="btn btn--dark btn--block">Ver sitio ↗</a>
+              <!-- Botón para ver el código del proyecto en GitHub -->
+              <a href="https://github.com/marianafuego96-png/dragonball-loadpage" target="_blank" rel="noopener" class="btn btn--outline btn--block">Código</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       05 · CONTACTO / FOOTER
+       <footer> es la etiqueta semántica para el pie de página.
+       id="contacto" es el destino del botón "Contacto" del menú.
+       ============================================================ -->
+  <footer class="footer" id="contacto">
+    <div class="container footer__inner">
+      <span class="eyebrow eyebrow--light">05 · CONTACTO</span>
+      <h2 class="footer__title">¿Charlamos sobre tu próximo proyecto?</h2>
+      <p class="footer__text">
+        Disponible para roles de QA, front end o ambos. Escribime y te respondo a la brevedad.
+      </p>
+
+      <!-- Botones de contacto -->
+      <div class="footer__actions">
+        <!-- "mailto:" abre el programa de correo con tu email ya cargado como destinatario -->
+        <a href="mailto:marianafuego96@gmail.com" class="btn btn--primary">Escribime un email</a>
+        <!-- Tu perfil de LinkedIn, en una pestaña nueva -->
+        <a href="https://www.linkedin.com/in/mariana-fuego" target="_blank" rel="noopener" class="btn btn--ghost">LinkedIn</a>
+        <!-- Tu perfil de GitHub, en una pestaña nueva -->
+        <a href="https://github.com/marianafuego96-png" target="_blank" rel="noopener" class="btn btn--ghost">GitHub</a>
+      </div>
+
+      <!-- Derechos: el <span id="year"> queda vacío y main.js le escribe el año actual -->
+      <span class="footer__copy">© <span id="year"></span> Mariana Fuego — hecho con cuidado, testeado a mano</span>
+    </div>
+  </footer>
+
+  <!-- Conecta el archivo JavaScript.
+       Va al final del <body> para que, cuando el script corra, todo el HTML ya esté cargado
+       (si no, el script no encontraría los elementos que busca). -->
+  <script src="main.js"></script>
+</body>
+</html>
